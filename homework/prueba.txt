@@ -1,0 +1,46 @@
+RangeIndex: 41188 entries, 0 to 41187
+Data columns (total 17 columns):
+ #   Column                      Non-Null Count  Dtype
+---  ------                      --------------  -----
+ 0   Unnamed: 0                  41188 non-null  int64
+ 1   client_id                   41188 non-null  int64
+ 2   age                         41188 non-null  int64
+ 3   job                         41188 non-null  object
+ 4   marital                     41188 non-null  object
+ 5   education                   41188 non-null  object
+ 6   credit_default              41188 non-null  object
+ 7   mortgage                    41188 non-null  object
+ 8   month                       41188 non-null  object
+ 9   day                         41188 non-null  int64
+ 10  contact_duration            41188 non-null  int64
+ 11  number_contacts             41188 non-null  int64
+ 12  previous_campaign_contacts  41188 non-null  int64
+ 13  previous_outcome            41188 non-null  object
+ 14  cons_price_idx              41188 non-null  float64
+ 15  euribor_three_months        41188 non-null  float64
+ 16  campaign_outcome            41188 non-null  object
+
+
+ 1   client_id                   4118 non-null   int64
+ 2   age                         4118 non-null   int64
+ 3   job                         4118 non-null   object
+ 4   marital                     4118 non-null   object
+ 5   education                   4118 non-null   object
+ 6   credit_default              4118 non-null   object
+ 7   mortgage                    4118 non-null   object
+ 8   month                       4118 non-null   object
+ 9   day                         4118 non-null   int64
+ 10  contact_duration            4118 non-null   int64
+ 11  number_contacts             4118 non-null   int64
+ 12  previous_campaign_contacts  4118 non-null   int64
+ 13  previous_outcome            4118 non-null   object
+ 14  cons_price_idx              4118 non-null   float64
+ 15  euribor_three_months        4118 non-null   float64
+ 16  campaign_outcome"
+
+
+ Index(['client_id', 'age', 'job', 'marital', 'education', 'credit_default',
+       'mortgage', 'month', 'day', 'contact_duration', 'number_contacts',
+       'previous_campaign_contacts', 'previous_outcome', 'cons_price_idx',
+       'euribor_three_months', 'campaign_outcome'],
+      dtype='object')

@@ -49,8 +49,70 @@ def clean_campaign_data():
 
 
     """
+    import zipfile as zip
+    import pandas as pd
+    from pathlib import Path
 
-    return
+
+    # Creamos listas para guardar los dataset y combinarlos
+    datasets = []
+    
+    # Creamos el path principal
+    main_directory = Path.cwd()
+    
+    # Ingresemos en el path de input para trabajar con cada uno de los archivos
+    input_directory = Path(main_directory / "files/input")
+
+    for file_zip in input_directory.iterdir():
+        with zip.ZipFile(file_zip, "r") as file:
+            # Como solo hay un archivo por zip lo abrimos
+            file_name = file.namelist()[0]
+            with file.open(file_name, "r") as csv:
+                # Creamos el dataframe para extraer mas facilmente los datos
+                dataframe = pd.read_csv(csv)
+                datasets.append(dataframe)
+
+    # Combinamos los datasets
+    dataframe_combinado = pd.concat(datasets, ignore_index=True, sort=False).drop(columns="Unnamed: 0")
+
+    # Creemos las columnas y modifiquemos su informacion
+    # Cliente dataframe
+    client_dataframe = dataframe_combinado[["client_id", "age", "job", "marital", "education", "credit_default", "mortgage"]].copy()
+    m = str.maketrans({'.': '', '-': '_'})
+    client_dataframe["job"] = client_dataframe["job"].astype("string").str.translate(m)
+    client_dataframe["education"] = client_dataframe["education"].astype("string").str.replace(".", "_").replace("unknown", pd.NA)
+    client_dataframe["credit_default"] = client_dataframe["credit_default"].astype("string").apply(lambda x: 1 if x == "yes" else 0)
+    client_dataframe["mortgage"] = client_dataframe["mortgage"].astype("string").apply(lambda x: 1 if x == "yes" else 0)
+
+    # Campaign dataframe
+    campaign_dataframe = dataframe_combinado[[
+        "client_id", "number_contacts", "contact_duration", "previous_campaign_contacts",
+        "previous_outcome", "campaign_outcome"
+        ]].copy()
+    
+    campaign_dataframe["last_contact_date"] = pd.to_datetime(
+        dataframe_combinado["day"].astype(int).astype(str) + "-" +
+        dataframe_combinado["month"].astype(str) + "-2022",
+        format="%d-%b-%Y"
+        )
+    
+    campaign_dataframe["previous_outcome"] = campaign_dataframe["previous_outcome"].astype("string").apply(lambda x: 1 if x == "success" else 0)
+    campaign_dataframe["campaign_outcome"] = campaign_dataframe["campaign_outcome"].astype("string").apply(lambda x: 1 if x == "yes" else 0)
+
+    # Economics dataframe
+
+    economic_dataframe = dataframe_combinado[["client_id", "cons_price_idx", "euribor_three_months"]].copy()
+
+
+    # Creamos los archivos csv y la carpeta "output" y los guardamos
+    output_directory = main_directory / "files/output"
+    output_directory.mkdir(parents=True, exist_ok=True)
+
+    client_dataframe.to_csv(output_directory / "client.csv", index=False)
+    campaign_dataframe.to_csv(output_directory / "campaign.csv", index=False)
+    economic_dataframe.to_csv(output_directory / "economics.csv", index=False)
+
+    return None
 
 
 if __name__ == "__main__":
